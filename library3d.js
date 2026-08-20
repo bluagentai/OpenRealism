@@ -164,11 +164,13 @@ function build(data) {
     const ft = floorT.clone(); ft.needsUpdate = true; ft.repeat.set(2, len / 1.6);
     const floor = new THREE.Mesh(new THREE.PlaneGeometry(HX * 2 + 1.4, len + VEST), new THREE.MeshStandardMaterial({ map: ft, roughness: 0.75 }));
     floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, z - (len + VEST) / 2); g.add(floor);
-    // axis along Z (corridor); thetaStart π/2 + rotation.x π/2 puts the open half strictly overhead
-    const barrel = new THREE.Mesh(new THREE.CylinderGeometry(HX + 0.7, HX + 0.7, len + VEST, 28, 1, true, -Math.PI / 2, Math.PI),
+    // axis along Z (corridor); thetaStart π/2 + rotation.x π/2 puts the open half strictly overhead.
+    // Spring line (rim) at CASE_H + 0.4 — the top of the case posts — radius HX + 0.1,
+    // so the vault meets the bookcases instead of floating above or dipping into them.
+    const barrel = new THREE.Mesh(new THREE.CylinderGeometry(HX + 0.1, HX + 0.1, len + VEST, 28, 1, true, Math.PI / 2, Math.PI),
       new THREE.MeshStandardMaterial({ color: 0x1a120c, roughness: 0.95, side: THREE.BackSide }));
     barrel.rotation.set(Math.PI / 2, 0, 0);
-    barrel.position.set(0, 3.6, z - (len + VEST) / 2); g.add(barrel);
+    barrel.position.set(0, 4.1, z - (len + VEST) / 2); g.add(barrel);
     // cornice hall names
     if (!isGB) for (const sx of [-1, 1]) {
       const n = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 0.26), new THREE.MeshBasicMaterial({ map: nameTex(w.title), transparent: true }));
